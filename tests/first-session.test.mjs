@@ -160,7 +160,7 @@ test("the sign-up form offers the sign-in providers of the log-in form, with the
   }
 });
 
-test("the practice step of the guest exercise says its result where the figure stands, once", async () => {
+test("the guest exercise says where the figure stands, in the singular for one repetition, and its result once", async () => {
   const Vue = await import("vue");
   const { renderToString } = await import("vue/server-renderer");
   const { compileScript } = await import("@vue/compiler-sfc");
@@ -175,13 +175,13 @@ test("the practice step of the guest exercise says its result where the figure s
   const exercise = JSON.parse(await read("utils/guest/loops-intro.json"));
   for (const language of ["de", "en"]) {
     const content = exercise.content[language];
-    const explorer = async (practiceRepetitions) => {
+    const explorer = async (state) => {
       const html = await renderToString(
         Vue.createSSRApp({
           render: () =>
             Vue.h(exports.default, {
               content,
-              state: { stage: 3, practiceRepetitions },
+              state,
               disabled: false,
               locale: language,
             }),
@@ -191,7 +191,7 @@ test("the practice step of the guest exercise says its result where the figure s
       return { html, result: result[0], says: result[1].trim() };
     };
     // On the way the line says where the figure stands.
-    const before = await explorer(3);
+    const before = await explorer({ stage: 3, practiceRepetitions: 3 });
     assert.equal(
       before.says,
       content.practice.position.replace("{count}", 3).replace("{position}", 6)
@@ -200,11 +200,36 @@ test("the practice step of the guest exercise says its result where the figure s
     assert(!before.html.includes(content.practice.correct), language);
     assert.match(before.html, /<button[^>]*class="action next-action"[^>]*disabled/, language);
     // At the target the same line is the result, and nothing below the slider repeats it.
-    const at = await explorer(content.practice.target / content.practice.stride);
+    const at = await explorer({
+      stage: 3,
+      practiceRepetitions: content.practice.target / content.practice.stride,
+    });
     assert.equal(at.says, content.practice.correct, language);
     assert(at.result.includes("reached"), language);
     assert.equal(at.html.split(content.practice.correct).length - 1, 1, language);
     assert(!/<button[^>]*class="action next-action"[^>]*disabled/.test(at.html), language);
+    // The practice slider starts at one repetition, and one repetition is singular.
+    assert.equal(content.practice.initial, 1);
+    const singular = {
+      de: {
+        practice: "1 Wiederholung bringt dich auf Feld 2.",
+        repeat: "1 Wiederholung: Die Figur steht auf Feld 1.",
+      },
+      en: {
+        practice: "1 repetition takes you to space 2.",
+        repeat: "1 repetition: the figure is on space 1.",
+      },
+    }[language];
+    assert.equal((await explorer({ stage: 3 })).says, singular.practice);
+    assert.equal((await explorer({ stage: 1, repetitions: 1 })).says, singular.repeat);
+    // Four repetitions stay plural.
+    assert.equal(
+      (await explorer({ stage: 1, repetitions: 4 })).says,
+      {
+        de: "4 Wiederholungen: Die Figur steht auf Feld 4.",
+        en: "4 repetitions: the figure is on space 4.",
+      }[language]
+    );
   }
   // Letting go of the slider at the target brings the button that leads on into view.
   const explorer = await elements("components/learning/LoopExplorer.vue");

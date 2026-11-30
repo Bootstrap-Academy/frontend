@@ -267,6 +267,8 @@ const ui = computed(() =>
         next: "Continue",
         finish: "Finish introduction",
         navigation: "Introduction steps",
+        oneResult: "1 repetition: the figure is on space {position}.",
+        onePosition: "1 repetition takes you to space {position}.",
       }
     : {
         step: "Schritt",
@@ -281,6 +283,8 @@ const ui = computed(() =>
         next: "Weiter",
         finish: "Einführung abschließen",
         navigation: "Schritte der Einführung",
+        oneResult: "1 Wiederholung: Die Figur steht auf Feld {position}.",
+        onePosition: "1 Wiederholung bringt dich auf Feld {position}.",
       }
 );
 function integer(value: unknown, fallback: number, min: number, max: number) {
@@ -351,6 +355,17 @@ const position = computed(() =>
       ? practiceRepetitions.value * lesson.value.practice.stride
       : repetitions.value
 );
+// The lesson content only has the plural sentence and has to stay equal to the server's catalog,
+// or a guest's progress no longer carries over into a new account. The singular comes from here.
+const countTemplate = computed(() =>
+  stage.value === 3
+    ? repetitions.value === 1
+      ? ui.value.onePosition
+      : lesson.value.practice.position
+    : repetitions.value === 1
+      ? ui.value.oneResult
+      : lesson.value.repeat.result
+);
 const positionText = computed(() =>
   stage.value === 0
     ? singleDone.value
@@ -358,7 +373,7 @@ const positionText = computed(() =>
       : lesson.value.single.start
     : stage.value === 3 && practiceCorrect.value
       ? lesson.value.practice.correct
-      : (stage.value === 3 ? lesson.value.practice.position : lesson.value.repeat.result)
+      : countTemplate.value
           .replaceAll("{count}", String(repetitions.value))
           .replaceAll("{position}", String(position.value))
 );
