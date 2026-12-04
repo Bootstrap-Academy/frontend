@@ -26,7 +26,7 @@
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-vue": "^10.11.1",
-    "nuxt": "^4.7.0",
+    "nuxt": "4.7.0",
     "postcss": "^8.5.28",
     "prettier": "3.8.4",
     "prettier-plugin-tailwindcss": "^0.8.1",
@@ -52,8 +52,5 @@
     "nanoid": "^5.1.11",
     "qrcode.vue": "^3.11.0",
     "vuedraggable": "^4.1.0"
-  },
-  "overrides": {
-    "dompurify": "$dompurify"
   }
 }
