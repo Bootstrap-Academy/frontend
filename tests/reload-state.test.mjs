@@ -49,6 +49,7 @@ function fixture() {
     "sessionStorage",
     "useNuxtApp",
     "navigationDiagnostics",
+    "documentURL",
     "isScriptProtocol",
     `${reloadCode}\nreturn reloadNuxtApp;`
   )(
@@ -56,6 +57,7 @@ function fixture() {
     sessionStorage,
     () => assert.fail("state must not be read"),
     {},
+    () => new URL(window.location.href),
     () => false
   );
   const hooks = new Map(),
