@@ -885,10 +885,10 @@ test("the refill box on the Premium page states both prices with their Euro amou
   const config = { coins_per_euro: 100, vat_percent: 19 };
   const expected = {
     de: [
-      "Das Auffüllen kostet 50 Morphcoins (0,50 € inkl. 19 % MwSt.). Der kleinste Kauf sind 500 Morphcoins (5,00 € inkl. 19 % MwSt.), der Rest bleibt auf deinem Konto.",
+      "Das Auffüllen kostet 50 MorphCoins (0,50 € inkl. 19 % MwSt.). Der kleinste Kauf sind 500 MorphCoins (5,00 € inkl. 19 % MwSt.), der Rest bleibt auf deinem Konto.",
     ],
     "en-US": [
-      "A refill costs 50 Morphcoins (€0.50 incl. 19% VAT). The smallest purchase is 500 Morphcoins (€5.00 incl. 19% VAT), and the rest stays in your account.",
+      "A refill costs 50 MorphCoins (€0.50 incl. 19% VAT). The smallest purchase is 500 MorphCoins (€5.00 incl. 19% VAT), and the rest stays in your account.",
     ],
   };
   for (const language of ["de", "en-US"]) {

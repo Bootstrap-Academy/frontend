@@ -114,13 +114,13 @@ test("the note on a heart refill names its price and the smallest coin purchase 
       { hearts_max: 6, hearts_refill_price: 50 },
       { coins_per_euro: 100, vat_percent: 19 },
       "de",
-      "50 Morphcoins (0,50 € inkl. 19 % MwSt.)",
+      "50 MorphCoins (0,50 € inkl. 19 % MwSt.)",
     ],
     [
       { hearts_max: 6, hearts_refill_price: 80 },
       { coins_per_euro: 200, vat_percent: 19 },
       "en-US",
-      "80 Morphcoins (€0.40 incl. 19% VAT)",
+      "80 MorphCoins (€0.40 incl. 19% VAT)",
     ],
   ]) {
     // The price of the refill with its Euro amount and VAT, from what the shop published.
@@ -201,10 +201,10 @@ test("the coin shop opened for a heart refill shows the whole note, with every v
   }
   // The price of the refill comes with its Euro amount and VAT, like the box on the Premium page.
   assert.deepEqual(await open({ for: "hearts" }, "de"), [
-    "Das Auffüllen kostet 80 Morphcoins (0,40 € inkl. 19 % MwSt.). Der Rest deines Kaufs bleibt auf deinem Konto.",
+    "Das Auffüllen kostet 80 MorphCoins (0,40 € inkl. 19 % MwSt.). Der Rest deines Kaufs bleibt auf deinem Konto.",
   ]);
   assert.deepEqual(await open({ for: "hearts" }, "en-US"), [
-    "A refill costs 80 Morphcoins (€0.40 incl. 19% VAT). The rest of your purchase stays in your account.",
+    "A refill costs 80 MorphCoins (€0.40 incl. 19% VAT). The rest of your purchase stays in your account.",
   ]);
   // Opened for anything else, the shop says nothing about hearts.
   for (const query of [{}, { for: "premium" }, { for: ["hearts"] }])

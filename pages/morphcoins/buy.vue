@@ -14,7 +14,7 @@ definePageMeta({
 
 export default {
   head: {
-    title: "Buy Morphcoins",
+    title: "Buy MorphCoins",
   },
   setup() {
     const { checkout, error } = usePaypalCheckout();

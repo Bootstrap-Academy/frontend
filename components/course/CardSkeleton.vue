@@ -9,7 +9,7 @@
     </div>
     <hr />
     <div class="card-sm flex justify-between">
-      <IconText :highlightIcon="false" sm :icon="price.icon"> morphcoins </IconText>
+      <IconText :highlightIcon="false" sm :icon="price.icon"> MorphCoins </IconText>
 
       <IconText :highlightIcon="false" sm :icon="lectures.icon"> lectures </IconText>
     </div>

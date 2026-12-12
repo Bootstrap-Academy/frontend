@@ -81,7 +81,7 @@ type Translate = (key: string, named?: Record<string, unknown>, plural?: number)
 
 /**
  * A coin price as `Price` writes it: the coin figure and its Euro total including VAT,
- * e.g. "1.000 Morphcoins" and "10,00 € inkl. 19 % MwSt.".
+ * e.g. "1.000 MorphCoins" and "10,00 € inkl. 19 % MwSt.".
  */
 export function coinPriceParts(coins: number, config: CoinConfig, locale: string, t: Translate) {
   const number = (value: number, options: Intl.NumberFormatOptions = {}) =>
@@ -95,7 +95,7 @@ export function coinPriceParts(coins: number, config: CoinConfig, locale: string
   };
 }
 
-/** A coin price in running text, e.g. "500 Morphcoins (5,00 € inkl. 19 % MwSt.)". */
+/** A coin price in running text, e.g. "500 MorphCoins (5,00 € inkl. 19 % MwSt.)". */
 export function coinPriceText(coins: number, config: CoinConfig, locale: string, t: Translate) {
   const { coins: figure, euros } = coinPriceParts(coins, config, locale, t);
   return `${figure} (${euros})`;

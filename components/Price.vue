@@ -1,6 +1,6 @@
 <!--
   Renders a Morphcoin price together with its total price in Euro including
-  VAT, e.g. "1.000 Morphcoins (10,00 € inkl. 19 % MwSt.)".
+  VAT, e.g. "1.000 MorphCoins (10,00 € inkl. 19 % MwSt.)".
 
   Coins are a means of payment, so wherever a coin figure is shown to a user
   who is about to buy something, the Euro total has to be shown next to it
