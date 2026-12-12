@@ -10,7 +10,7 @@
             {{ t("Headings.Purchased") }}:
             <span class="text-heading">
               {{ coinsToBuy }}
-              {{ t("Headings.Morphcoins").toLocaleLowerCase() }}
+              {{ t("Headings.Morphcoins") }}
               {{ t("Headings.For").toLocaleLowerCase() }}
               {{ coinsToBuy / 100 }}
               {{ t("Headings.Euros").toLocaleLowerCase() }}

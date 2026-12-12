@@ -243,7 +243,7 @@ test("actual confirmation component renders exact scope and pending/applied/unkn
     };
     await flush();
     assert.match(ui.text(), /Original scheduled session/);
-    assert.match(ui.text(), /42 Morphcoins/);
+    assert.match(ui.text(), /42 MorphCoins/);
     assert.match(ui.text(), /seven days/);
     assert.doesNotMatch(ui.text(), /50%|last 24 hours/);
     const checkbox = ui.all().find((n) => n.type === "input");

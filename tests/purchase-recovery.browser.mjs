@@ -257,7 +257,7 @@ async function openKind(kind) {
   await navigate("/subscription", true);
   const expr =
     kind === "premium"
-      ? `${buttons}.find(b=>b.innerText.includes('Morphcoins')&&b.querySelector('img'))`
+      ? `${buttons}.find(b=>/morphcoins/i.test(b.innerText)&&b.querySelector('img'))`
       : `${buttons}.find(b=>b.innerText==='JETZT NACHFÜLLEN')`;
   await until(`${expr} && !${expr}.disabled`);
   await click(expr);
@@ -321,7 +321,7 @@ try {
     `[...${modal}.querySelectorAll('button')].find(b=>b.innerText.includes('ABBRECHEN'))`
   );
   await navigate("/subscription", true);
-  const buy = `${buttons}.filter(b=>b.innerText.includes('Morphcoins')&&b.querySelector('img')).at(-1)`;
+  const buy = `${buttons}.filter(b=>/morphcoins/i.test(b.innerText)&&b.querySelector('img')).at(-1)`;
   await until(`${buy} && !${buy}.disabled`);
   await click(buy);
   await until(`location.pathname==='/orders'`);

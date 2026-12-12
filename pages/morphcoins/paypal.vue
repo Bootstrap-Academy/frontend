@@ -312,7 +312,7 @@ definePageMeta({
 
 export default {
   head: {
-    title: "Buy Morphcoins via Paypal",
+    title: "Buy MorphCoins via PayPal",
   },
   components: { ExclamationCircleIcon },
   setup() {

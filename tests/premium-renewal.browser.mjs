@@ -275,7 +275,7 @@ async function untilHere(condition, label) {
 const renewalButtons =
   '[...document.querySelectorAll("[aria-labelledby=premium-renewal-label] button")]';
 const purchaseButton =
-  '[...document.querySelectorAll("button")].find(b => b.innerText.includes("Morphcoins") && b.querySelector("img"))';
+  '[...document.querySelectorAll("button")].find(b => /morphcoins/i.test(b.innerText) && b.querySelector("img"))';
 const orderButton =
   '[...document.querySelectorAll(".modal-content button")].find(b => b.innerText.includes("ZAHLUNGSPFLICHTIG"))';
 const modalText = 'document.querySelector(".modal-content")?.innerText';
