@@ -12,8 +12,10 @@
       :rules="form.code.rules"
     />
 
+    <!-- Tells the password manager which account gets the new password. -->
     <Input
       :label="t('Inputs.EmailAddress')"
+      autocomplete="username"
       v-model="form.email.value"
       @valid="form.email.valid = $event"
       :rules="form.email.rules"
@@ -22,6 +24,7 @@
     <Input
       :label="t('Inputs.Password')"
       type="password"
+      autocomplete="new-password"
       v-model="form.password.value"
       @valid="form.password.valid = $event"
       :rules="form.password.rules"
@@ -110,6 +113,9 @@ export default defineComponent({
     const router = useRouter();
 
     function successHandler(res: any) {
+      // The server has just ended every session of the account. A session kept in this browser
+      // would send the log-in page on to the dashboard and into a row of refused requests.
+      setStates(null, false, false);
       openDialog(
         "success",
         "Success.PasswordChanged",
