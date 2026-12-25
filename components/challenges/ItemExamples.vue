@@ -37,7 +37,7 @@
             secondary
             :icon="PlayIcon"
             :loading="example.loading"
-            @click="testExample(example.id)"
+            @click="testExample(example)"
             sm
             class="text-white"
           >
@@ -161,41 +161,83 @@ const { t } = useI18n();
 const exampleElements = ref<CodingExampleView[]>([]);
 const exampleDetails = ref<Record<string, boolean>>({});
 
-function getExampleIndexById(id: any) {
-  return exampleElements.value.findIndex((example: any) => example.id == id);
+// The service runs only a few tests per person at once and refuses the others with a wait.
+const busyRetries = 12;
+const busySeconds = 10;
+
+// Counts up when the list is reset or replaced; what was sent before then is out of date.
+let round = 0;
+let testingAll = false;
+
+function endTests() {
+  round++;
+  testingAll = false;
+  exampleElements.value.forEach((example) => {
+    example.loading = false;
+  });
 }
 
-async function testExample(id: any) {
-  if (id == undefined || !!!id) return openSnackbar("info", "Headings.CannotTestForThisExample");
-  exampleElements.value.forEach((example: any) => {
-    if (example.id == id) example.loading = true;
-  });
+/** What a test sends, as it is at the click. */
+function currentAttempt() {
+  return {
+    challengeId: props.challengeId,
+    codingChallengeId: props.codingChallengeId,
+    body: { code: props.code, environment: props.environment },
+  };
+}
 
-  const [success, error] = await testAgainstCodingExample(
-    props.challengeId,
-    props.codingChallengeId,
-    id,
-    {
-      code: props.code,
-      environment: props.environment,
+/** Sends one example whose `loading` is already set, and again while the service is busy. */
+async function sendExample(example: CodingExampleView, attempt: ReturnType<typeof currentAttempt>) {
+  const started = round;
+  for (let retries = 0; ; retries++) {
+    const [success, error] = await testAgainstCodingExample(
+      attempt.challengeId,
+      attempt.codingChallengeId,
+      example.id,
+      attempt.body
+    );
+    if (started !== round) return;
+    const { status, code, retryAfter } = decodeApiError(error);
+    const busy = !success && status === 429 && code === "coding_execution_busy";
+    if (!busy || retries >= busyRetries) {
+      example.loading = false;
+      success ? successHandler(success, example) : errorHandler(error);
+      return;
     }
-  );
-  exampleElements.value.forEach((example: any) => {
-    if (example.id == id) example.loading = false;
-  });
-  success ? successHandler(success, id) : errorHandler(error);
+    await sleep((retryAfter ?? busySeconds) * 1000);
+    if (started !== round) return;
+  }
 }
 
+async function testExample(example: CodingExampleView) {
+  if (!example.id) return openSnackbar("info", "Headings.CannotTestForThisExample");
+  if (example.loading) return;
+  example.loading = true;
+  await sendExample(example, currentAttempt());
+}
+
+/** One after the other: the first test compiles the code, the others reuse the program. */
 async function testAllExamples() {
-  if (!props.examples.length) return;
-  let promisesArray: any = [];
-  props.examples.forEach(async (example: any) => {
-    promisesArray.push(await testExample(example.id));
+  if (testingAll) return;
+  if (exampleElements.value.some((example) => !example.id))
+    openSnackbar("info", "Headings.CannotTestForThisExample");
+  const waiting = exampleElements.value.filter((example) => example.id && !example.loading);
+  if (!waiting.length) return;
+  testingAll = true;
+  const started = round;
+  const attempt = currentAttempt();
+  waiting.forEach((example) => {
+    example.loading = true;
   });
-  await Promise.all(promisesArray);
+  for (const example of waiting) {
+    await sendExample(example, attempt);
+    if (started !== round) return;
+  }
+  testingAll = false;
 }
 
 function resetExamples() {
+  endTests();
   exampleElements.value.map((example: any) => {
     example.state = "pending";
     example.verdict = null;
@@ -209,11 +251,7 @@ function resetExamples() {
   });
 }
 
-function successHandler(success: any, id: any) {
-  let atIndex: number = getExampleIndexById(id);
-
-  const element = exampleElements.value[atIndex];
-  if (!element) return;
+function successHandler(success: any, element: CodingExampleView) {
   element.verdict = success?.verdict ?? null;
   element.message = success?.message ?? null;
   element.detail = success?.message?.detail ?? "";
@@ -222,7 +260,7 @@ function successHandler(success: any, id: any) {
   element.stderr = success?.run?.stderr ?? success?.compile?.stderr ?? "";
   element.stdout = success?.run?.stdout ?? success?.compile?.stdout ?? "";
   element.state = success?.verdict === "OK" ? "solved" : "error";
-  exampleDetails.value[String(id ?? "")] = false;
+  exampleDetails.value[String(element.id)] = false;
 }
 
 function errorHandler(error: any) {
@@ -287,6 +325,7 @@ function isExampleDetailsOpen(id: string) {
 watch(
   () => props.examples,
   (newValue: any) => {
+    endTests();
     if (!newValue.length) return;
     exampleElements.value = newValue.map((element: any) => {
       exampleDetails.value[String(element.id ?? "")] = false;
@@ -305,4 +344,6 @@ watch(
     });
   }
 );
+watch([() => props.challengeId, () => props.codingChallengeId], endTests);
+onBeforeUnmount(endTests);
 </script>
