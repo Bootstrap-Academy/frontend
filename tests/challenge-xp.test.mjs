@@ -231,6 +231,7 @@ async function overview(t, ...contents) {
   const item = await evaluate("components/challenges/Item.vue", scope);
   const list = await evaluate("components/CodingChallenge/List.vue", scope);
   const card = await evaluate("components/CodingChallenge/Card.vue", scope);
+  const skeleton = await evaluate("components/skeleton/CodingChallengeList.vue", scope);
   const answer = async ({ challenge, coding }) => {
     const waiting = requests.filter((request) => request.id === challenge.id);
     assert.ok(waiting.length, `${challenge.id} was asked for`);
@@ -248,7 +249,8 @@ async function overview(t, ...contents) {
     app.component("CodingChallengeCard", card);
     for (const name of ["Btn", "ChallengesItemProgress", "ChallengesItemDescription"])
       app.component(name, tag(name));
-    for (const name of ["SkeletonCodingChallengeList", "Markdown"]) app.component(name, tag(name));
+    app.component("SkeletonCodingChallengeList", skeleton);
+    for (const name of ["SkeletonText", "Markdown"]) app.component(name, tag(name));
     app.mount(ui.root);
     t.after(() => app.unmount());
     const click = async (type) => {

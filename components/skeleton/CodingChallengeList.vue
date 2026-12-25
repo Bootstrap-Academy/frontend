@@ -16,10 +16,6 @@
         </p>
       </div>
       <div class="flex gap-3">
-        <p class="flex text-sm">
-          {{ t("Headings.XP") }}:
-          <SkeletonText class="max-w-[40px]" />
-        </p>
         <p class="flex text-sm">{{ t("Headings.Coins") }}: <SkeletonText class="max-w-[50px]" /></p>
       </div>
     </article>
