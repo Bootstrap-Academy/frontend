@@ -32,6 +32,12 @@ let editor: Monaco.editor.IStandaloneCodeEditor | undefined;
 let monaco: typeof Monaco | undefined;
 let alive = true;
 const language = () => props.language.split("-")[0] ?? "";
+// The editor owns the model it was created with and disposes it as well. Disposing the
+// model first makes Monaco dispose it a second time in the middle and throw.
+function disposeEditor() {
+  editor?.dispose();
+  editor = undefined;
+}
 onMounted(async () => {
   // Keep native editing on small screens as well as touch devices. Some mobile
   // browsers report a fine pointer when an external pointer is connected.
@@ -58,6 +64,7 @@ onMounted(async () => {
     });
     editor.onDidChangeModelContent(() => emit("update:modelValue", editor!.getValue()));
   } catch {
+    disposeEditor();
     enhanced.value = false;
   }
 });
@@ -80,8 +87,7 @@ watch(
 );
 onBeforeUnmount(() => {
   alive = false;
-  editor?.getModel()?.dispose();
-  editor?.dispose();
+  disposeEditor();
 });
 </script>
 

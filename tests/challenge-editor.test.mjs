@@ -120,19 +120,22 @@ function fixture(mobile = false) {
               creates++;
               models.push(options);
               let value = options.value;
+              const model = {
+                onDidChangeContent() {},
+                dispose() {
+                  disposed++;
+                },
+              };
               return {
                 getValue: () => value,
                 setValue: (next) => {
                   value = next;
                 },
-                getModel: () => ({
-                  onDidChangeContent() {},
-                  dispose() {
-                    disposed++;
-                  },
-                }),
+                getModel: () => model,
+                // Like Monaco, the editor disposes the model it created itself.
                 dispose() {
                   disposed++;
+                  model.dispose();
                 },
               };
             },

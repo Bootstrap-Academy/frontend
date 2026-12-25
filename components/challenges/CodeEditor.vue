@@ -142,6 +142,13 @@ export default defineComponent({
       emit("update:modelValue", value);
     }
 
+    // The editor owns the model it was created with and disposes it as well. Disposing the
+    // model first makes Monaco dispose it a second time in the middle and throw.
+    function disposeEditor() {
+      editor?.dispose();
+      editor = undefined;
+    }
+
     async function enhanceEditor() {
       if (!alive || enhancing) return;
       enhancing = true;
@@ -167,9 +174,7 @@ export default defineComponent({
         });
         handleEditorDidMount(editor);
       } catch {
-        editor?.getModel()?.dispose();
-        editor?.dispose();
-        editor = undefined;
+        disposeEditor();
         enhanced.value = false;
       }
     }
@@ -319,8 +324,7 @@ export default defineComponent({
     onBeforeUnmount(() => {
       alive = false;
       observer?.disconnect();
-      editor?.getModel()?.dispose();
-      editor?.dispose();
+      disposeEditor();
 
       clearInterval(interval.value);
     });
