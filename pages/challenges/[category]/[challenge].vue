@@ -75,7 +75,7 @@
         @environment="environment = $event"
         :selectedLanguage="environment"
         v-model="code"
-        :xp="codingChallenge?.xp"
+        :xp="xp"
       />
     </main>
   </div>
@@ -140,6 +140,12 @@ export default {
     const challengeID = computed((): string => {
       return <string>route?.params?.challenge ?? "";
     });
+    // Both states are shared between pages, so only the answers for this page count.
+    const xp = computed((): number => {
+      if (challenge.value?.id !== challengeID.value) return 0;
+      if (codingChallenge.value?.id !== codingChallengeId.value) return 0;
+      return creditedXp(challenge.value, codingChallenge.value);
+    });
     const heartInfo: any = useHeartInfo();
     const hearts = computed(() => {
       return heartInfo.value?.hearts ?? 0;
@@ -169,6 +175,7 @@ export default {
       codingChallengeId,
       challengeID,
       codingChallenge,
+      xp,
       examples,
       isSolved,
       hearts,

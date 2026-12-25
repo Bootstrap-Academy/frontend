@@ -22,6 +22,7 @@
           @click="solveCodingChallenge(codingChallenge)"
           v-for="(codingChallenge, i) of codingChallenges"
           :codingChallenge="codingChallenge"
+          :xp="creditedXp(challenge, codingChallenge)"
           :key="i"
           class="rounded-md border border-light"
         >
@@ -41,6 +42,7 @@ export default defineComponent({
     id: { type: String, id: "" },
     showInnerBorder: { type: Boolean, id: false },
     taskId: { type: String, default: "" },
+    challenge: { type: Object, default: null },
   },
 
   setup(props) {
@@ -98,7 +100,15 @@ export default defineComponent({
         getcodingChallenges();
       }
     });
-    return { codingChallenges, loading, solveCodingChallenge, heartsEmpty, heartsBlock, t };
+    return {
+      codingChallenges,
+      loading,
+      solveCodingChallenge,
+      creditedXp,
+      heartsEmpty,
+      heartsBlock,
+      t,
+    };
   },
   components: { ArrowRightIcon, CheckIcon },
 });

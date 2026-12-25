@@ -12,7 +12,7 @@
           v-model="language"
           @update:model-value="update($event)"
         />
-        <p class="mt-2"><span class="text-accent">XP:</span> {{ xp }}</p>
+        <p v-if="xp > 0" class="mt-2"><span class="text-accent">XP:</span> {{ xp }}</p>
       </div>
 
       <!-- Without a heart for another attempt the way forward replaces the button. -->
@@ -83,7 +83,8 @@ export default defineComponent({
     showButtons: { default: false },
     codingChallengeId: { type: String, default: "" },
     challengeId: { type: String, default: "" },
-    xp: { type: String, default: "" },
+    // Only what solving credits; without it there is no XP line.
+    xp: { type: Number, default: 0 },
   },
 
   emits: ["update:modelValue", "valid", "environment"],

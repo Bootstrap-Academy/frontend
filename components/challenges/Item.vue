@@ -26,6 +26,7 @@
       <LazyCodingChallengeList
         :showInnerBorder="true"
         :taskId="activeChallenge"
+        :challenge="data"
         class="h-72"
         v-if="!!propId"
         :id="propId"
