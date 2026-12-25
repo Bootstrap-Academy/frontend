@@ -24,8 +24,8 @@
         </p>
       </article>
 
-      <article class="flex gap-3">
-        <p class="text-sm">{{ t("Headings.XP") }}:{{ codingChallenge?.xp ?? "" }}</p>
+      <article v-if="xp > 0" class="flex gap-3">
+        <p class="text-sm">{{ t("Headings.XP") }}:{{ xp }}</p>
       </article>
 
       <section v-if="codingChallenge?.solved" class="absolute -right-1 -top-1">
@@ -57,6 +57,8 @@ import { ArrowRightIcon, CheckIcon, LockClosedIcon } from "@heroicons/vue/24/out
 export default defineComponent({
   props: {
     codingChallenge: { type: Object, default: null },
+    // Only what solving credits; without it there is no XP line.
+    xp: { type: Number, default: 0 },
   },
   components: { ArrowRightIcon, CheckIcon, LockClosedIcon },
 

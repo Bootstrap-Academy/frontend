@@ -140,12 +140,11 @@ export default {
     const challengeID = computed((): string => {
       return <string>route?.params?.challenge ?? "";
     });
-    // XP is credited to the skills of a challenge; without a skill there is none to show.
     // Both states are shared between pages, so only the answers for this page count.
     const xp = computed((): number => {
-      if (challenge.value?.id !== challengeID.value || !challenge.value.skills?.length) return 0;
+      if (challenge.value?.id !== challengeID.value) return 0;
       if (codingChallenge.value?.id !== codingChallengeId.value) return 0;
-      return codingChallenge.value.xp ?? 0;
+      return creditedXp(challenge.value, codingChallenge.value);
     });
     const heartInfo: any = useHeartInfo();
     const hearts = computed(() => {
