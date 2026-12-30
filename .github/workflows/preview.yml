@@ -24,7 +24,7 @@ jobs:
       # Empty if the pull request is closed or has a newer commit, whose own build brings the preview.
       - name: Find pull request
         id: pr
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const run = context.payload.workflow_run;
@@ -72,7 +72,7 @@ jobs:
             --commit-hash=${{ github.event.workflow_run.head_sha }}
       - name: Comment preview url
         if: steps.pr.outputs.number
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           DIST: ${{ runner.temp }}/preview/dist
           PR: ${{ steps.pr.outputs.number }}
